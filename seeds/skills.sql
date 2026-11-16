@@ -66,3 +66,20 @@ INSERT INTO skills (name, category, proficiency, years_of_experience, display_or
     ('Microservices',         'concept',   'advanced',     2,  2),
     ('Monorepo',              'concept',   'intermediate', 1,  3)
 ON CONFLICT (name) DO NOTHING;
+
+-- Added Nov 2026: portfolio stack, TA course tooling, Fall 2026 course projects.
+-- The site doesn't show proficiency; intermediate / 1 year is a neutral default.
+INSERT INTO skills (name, category, proficiency, years_of_experience, display_order) VALUES
+    ('TypeScript',          'language',  'intermediate', 1,  9),
+    ('React',               'framework', 'intermediate', 1, 15),
+    ('Next.js',             'framework', 'intermediate', 1, 16),
+    ('PostgreSQL',          'tool',      'intermediate', 1, 16),
+    ('pgvector',            'tool',      'intermediate', 1, 17),
+    ('MongoDB',             'tool',      'intermediate', 1, 18),
+    ('Elasticsearch',       'tool',      'intermediate', 1, 19),
+    ('vLLM',                'tool',      'intermediate', 1, 20),
+    ('MLX',                 'tool',      'intermediate', 1, 21),
+    ('RAG',                 'concept',   'intermediate', 1,  4),
+    ('Distributed Systems', 'concept',   'intermediate', 1,  5),
+    ('LoRA/QLoRA',          'concept',   'intermediate', 1,  6)
+ON CONFLICT (name) DO NOTHING;

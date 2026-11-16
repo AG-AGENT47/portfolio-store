@@ -4,7 +4,7 @@
 #
 # Runs (in order): migration 004 (featured projects), migration 006 (project
 # metadata fixes + GPU rename), then the content seeds, then the regenerated
-# knowledge_base (50 chunks). All are idempotent / upserts — safe to re-run.
+# knowledge_base (66 chunks). All are idempotent / upserts — safe to re-run.
 # Does NOT run migration 005 (that one drops+recreates the embedding column).
 set -euo pipefail
 
@@ -39,11 +39,11 @@ for s in personal_info skills experience education projects; do
   psql "$URL" -v ON_ERROR_STOP=1 -f "$REPO_ROOT/seeds/$s.sql"
 done
 
-echo "== seed: knowledge_base (50 chunks, 768-dim) =="
+echo "== seed: knowledge_base (66 chunks, 768-dim) =="
 psql "$URL" -v ON_ERROR_STOP=1 -f "$REPO_ROOT/seeds/knowledge_base.sql" | tail -3
 
 echo
-echo "== after (expect: featured 5 / total 11, experience 7, kb 50 | 768) =="
+echo "== after (expect: featured 7 / total 13, experience 6, kb 66 | 768) =="
 psql "$URL" -c "SELECT display_order, title, is_featured FROM projects ORDER BY is_featured DESC, display_order;"
 psql "$URL" -c "SELECT display_order, company, role, location, start_date, end_date FROM experience ORDER BY display_order;"
 psql "$URL" -c "SELECT count(*) AS kb_rows, vector_dims(embedding) AS dims FROM knowledge_base GROUP BY 2;"

@@ -80,8 +80,8 @@ That's it for the database. Now get it onto the site — pick one:
 | Seed file | Website section | Notes |
 |---|---|---|
 | `seeds/personal_info.sql` | Hero, About, Contact, page `<title>` | Key/value. See Section 3. |
-| `seeds/experience.sql` | Experience | `UNIQUE (company, role, start_date)` is the upsert key. |
-| `seeds/projects.sql` | Projects (homepage) | **Only rows with `is_featured = TRUE`** are shown, ordered by `display_order`. `UNIQUE (title)`. |
+| `seeds/experience.sql` | Experience | `UNIQUE (company, role, start_date)` is the upsert key. Ordered by `display_order`, not date. The site renders `bullets` but **not** `description` (description only reaches the chatbot, via embed.py). |
+| `seeds/projects.sql` | Projects (homepage) | **Only rows with `is_featured = TRUE`** are shown, ordered by `display_order`. `UNIQUE (title)`. The site renders `description` + `tech_stack` (first 3 in the list row) but **not** `bullets` (bullets only reach the chatbot, via embed.py). There is no count limit: a desktop-only "more ↓" appears when the section is taller than ~72vh. |
 | `seeds/skills.sql` | Stack / Skills | `UNIQUE (name)`. |
 | `seeds/education.sql` | Education | `UNIQUE (institution, degree, start_date)`. |
 | `seeds/achievements.sql` | Education → achievements | `UNIQUE (title, organization)`. |
@@ -171,7 +171,7 @@ Formatting conventions already supported in `personal_info` values:
 
 ## 4. Make the chatbot aware of the change
 
-The chatbot answers from `knowledge_base` — 46 text chunks, each with a 768-dim
+The chatbot answers from `knowledge_base` — 66 text chunks, each with a 768-dim
 Gemini embedding vector, pre-computed and committed as `seeds/knowledge_base.sql`.
 When you change resume-type content, regenerate it:
 
@@ -182,7 +182,7 @@ $EDITOR scripts/embed.py
 
 export GEMINI_API_KEY="AIza..."        # free, no card: https://aistudio.google.com/apikey
 pip install -r scripts/requirements.txt
-python scripts/embed.py                # rewrites seeds/knowledge_base.sql (~5s, 46 chunks)
+python scripts/embed.py                # rewrites seeds/knowledge_base.sql (~15s, 66 chunks)
 
 psql "$NEON_DATABASE_URL" -f seeds/knowledge_base.sql   # TRUNCATEs + re-inserts every row
 
@@ -260,7 +260,7 @@ UNION ALL SELECT 'knowledge_base',COUNT(*) FROM knowledge_base;
 # Knowledge base is 768-dim and fully populated
 psql "$NEON_DATABASE_URL" -c "
 SELECT count(*), vector_dims(embedding) FROM knowledge_base GROUP BY 2;
-"   # expect: 46 | 768
+"   # expect: 66 | 768
 
 # What the website's projects query will actually return
 psql "$NEON_DATABASE_URL" -c "

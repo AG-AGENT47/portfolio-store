@@ -12,9 +12,13 @@ INSERT INTO experience (company, role, location, start_date, end_date, is_curren
     '2026-09-02',
     NULL,
     TRUE,
-    'Teaching assistant for Data Management for Data Science.',
-    '[]'::jsonb,
-    1
+    'Teaching assistant for CS 574, Data Management for Data Science (150+ students).',
+    '[
+        "Hold office hours, answer questions on Piazza, grade assignments and proctor exams for 150+ students across SQL, MongoDB, Elasticsearch and ETL design",
+        "Designed and shipped an Elasticsearch course project that seeds each student''s dataset from their user ID, so every student gets unique data and answers",
+        "Added per-request logging to the project, used to debug student issues and detect cheating"
+    ]'::jsonb,
+    3
 ),
 (
     'Uber',
@@ -25,11 +29,15 @@ INSERT INTO experience (company, role, location, start_date, end_date, is_curren
     FALSE,
     'Summer 2026 internship on Uber''s Customer Obsession org.',
     '[
-        "Architected a self-service config approval workflow end-to-end, eliminating code deploys to onboard new configuration types",
-        "Replaced a manual email-based approval process, adding an audit trail and per-type RBAC where the prior system had none",
-        "Built transactional draft-to-live promotion across 14 gRPC RPCs, using pessimistic locking to eliminate concurrent races"
+        "Architected a self-service configuration approval platform in Go and MySQL. It is used in production by 19 Uber services across 37 config types, and teams can onboard a new config type without a code deploy.",
+        "Replaced a 1–2 day email approval loop with one-click review, adding an append-only audit trail of every promoted change and per-config-type role-based access control, where the old process had neither.",
+        "Built 14 gRPC RPCs covering the full draft, review, approve and go-live lifecycle. Promotion runs in a single MySQL transaction with row locking (SELECT … FOR UPDATE), so concurrent approvals can''t race, and a config change that used to need a ~4-hour deploy is now one API call.",
+        "Designed the APIs to be called by AI agents safely: an agent can propose a change, but a human must approve it, self-approval is blocked, and typed errors tell the caller exactly why a request failed.",
+        "Made approvals and review comments race-free with conditional SQL writes (JSON_SET and JSON_ARRAY_APPEND guarded by a status check) instead of read-modify-write, and froze immutable fields when a draft is edited.",
+        "Built a Claude Code skill that automates the change-testing routine: spin up a fresh environment, then send requests to the APIs to verify the change. 5 teammates adopted it.",
+        "Designed the 7-table MySQL schema and shipped 60+ diffs, stacked repository → mapper → controller → handler for easier review, with unit tests at every layer (sqlmock, generated mocks)."
     ]'::jsonb,
-    2
+    1
 ),
 (
     'Uber',
@@ -40,12 +48,12 @@ INSERT INTO experience (company, role, location, start_date, end_date, is_curren
     FALSE,
     'Backend engineering on Uber''s AI Solutions org — knowledge work marketplace and developer tooling.',
     '[
-        "Developed an upcoming knowledge work marketplace for 5+ countries covering data annotation and ML model training workflows",
-        "Implemented a rate-card system in Java SpringBoot using MVC architecture; developed gRPC APIs for cross-service integration",
-        "Created a Kafka-based notification engine with optimized cadence scheduling — improved customer retention funnel 3X",
-        "Built a debug tool with 7 automated checks for Uber AI Solutions — reduced developer dependency on recurring issues by 80%"
+        "Worked on the development team for Uber AI Solutions'' knowledge-work marketplace, which connects experts to data annotation and AI training tasks. Built to diversify Uber''s revenue, it launched in 30 countries in June 2025.",
+        "Implemented a rate-card system in Java Spring Boot (MVC) and built gRPC APIs to integrate it with other marketplace services.",
+        "Built a Kafka-based notification engine with rule-based cadence scheduling, improving the customer retention funnel by 3x.",
+        "Built a debug tool with 7 automated checks for recurring issues, reducing developer dependency on those issues by 80%."
     ]'::jsonb,
-    3
+    2
 ),
 (
     'University of Saskatchewan',

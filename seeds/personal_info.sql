@@ -14,7 +14,7 @@ INSERT INTO personal_info (key, value) VALUES
     ('linkedin', 'avyakt-garg'),
     ('github',   'https://github.com/AG-AGENT47'),
     ('location', 'Madison, Wisconsin'),
-    ('bio',      'MS CS student at UW-Madison and ex-Uber SWE intern. I build at the intersection of machine learning and distributed systems — from Kafka-based notification engines at Uber to graph neural networks for clinical disease prediction. Experienced across the stack: Java SpringBoot and gRPC in production at Uber, PyTorch and OpenCV for research, and database-backed web apps. Currently in the MS program at UW-Madison, deepening expertise in ML systems and LLM infrastructure.'),
+    ('bio',      'I''m an MS CS student at UW–Madison (4.0) and have interned at Uber twice. Last summer I built the config approval platform that 19 Uber services now use to change config without a deploy. Before that, I worked on the marketplace behind Uber AI Solutions, which launched in 30 countries. At school I study why LLM agents waste so many tokens, and I''m a TA for a data management course with 150+ students.'),
     ('tagline',  'Building at the intersection of ML and distributed systems'),
 
     -- ── Website hero ────────────────────────────────────────────────────────
@@ -29,12 +29,12 @@ INSERT INTO personal_info (key, value) VALUES
 
     -- ── Website "about" ─────────────────────────────────────────────────────
     -- Paragraph 1 of About is `bio` above. This is paragraph 2.
-    ('about_p2', 'I''m a team player you can rely on. I leave the codebase cleaner than I found it. On weekends, I am out searching for frames.'),
+    ('about_p2', 'A CS + biology dual degree meant my first code ran in research labs, on cattle sensor data, MRI scans and microscope images. I still like problems where the data is messy. On weekends, I am out searching for frames.'),
 
     -- ── Website hero "meta" column (the now / reading / … list) ──────────────
     ('now_location', 'Madison, WI'),
     ('now_reading',  'Designing Data-Intensive Apps'),
-    ('now_building', 'GPU kernels & RAG systems'),
+    ('now_building', 'an LLM-agent cost layer & a VLM photo-quality detector'),
     ('now_shooting', 'Fuji X-T4 · Pentax K1000'),
     -- portrait_caption: shown over the hero portrait. Site adds the [ brackets ].
     ('portrait_caption', 'portrait — 35mm, Madison ''26')

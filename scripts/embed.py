@@ -47,16 +47,17 @@ import sys
 # ---------------------------------------------------------------------------
 CHUNKS = [
     # -----------------------------------------------------------------------
-    # EXPERIENCE: Uber — Summer 2026, Customer Obsession org (second internship)
+    # EXPERIENCE: Uber, Summer 2026, Customer Obsession org (second internship)
+    # One chunk per bullet. Each opens with the same context prefix so a chunk
+    # retrieved on its own still says where and when the work happened.
     # -----------------------------------------------------------------------
     {
         "content": (
-            "Software Engineer Intern at Uber's Customer Obsession org in Sunnyvale, California "
-            "(May 2026 - Jul 2026) — Avyakt's second Uber internship, after the Jul 2024 - Jun 2025 "
-            "one on Uber AI Solutions. Architected a self-service configuration approval workflow "
-            "end-to-end, eliminating code deploys to onboard new configuration types and replacing "
-            "a manual email-based approval process with an audit trail and per-type RBAC "
-            "(role-based access control) where the prior system had none."
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, California, "
+            "May 2026 - Jul 2026; Avyakt's second Uber internship, after Uber AI Solutions in "
+            "Jul 2024 - Jun 2025): Architected a self-service configuration approval platform in Go "
+            "and MySQL. It is used in production by 19 Uber services across 37 config types, and "
+            "teams can onboard a new config type without a code deploy."
         ),
         "source": "uber_2026_experience",
         "source_type": "experience",
@@ -64,9 +65,65 @@ CHUNKS = [
     },
     {
         "content": (
-            "Built a transactional draft-to-live promotion flow across 14 gRPC RPCs at Uber "
-            "(Customer Obsession, Sunnyvale, Summer 2026), using pessimistic locking to eliminate "
-            "concurrent write races when promoting configuration drafts to production."
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Replaced a 1-2 day email approval loop with one-click review, adding an append-only audit "
+            "trail of every promoted change and per-config-type role-based access control (RBAC), "
+            "where the old process had neither."
+        ),
+        "source": "uber_2026_experience",
+        "source_type": "experience",
+        "metadata": {"company": "Uber", "role": "Software Engineer Intern", "start_date": "2026-05-11"},
+    },
+    {
+        "content": (
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Built 14 gRPC RPCs covering the full draft, review, approve and go-live lifecycle. "
+            "Promotion runs in a single MySQL transaction with row locking (SELECT ... FOR UPDATE, "
+            "pessimistic locking), so concurrent approvals can't race, and a config change that used "
+            "to need a ~4-hour deploy is now one API call."
+        ),
+        "source": "uber_2026_experience",
+        "source_type": "experience",
+        "metadata": {"company": "Uber", "role": "Software Engineer Intern", "start_date": "2026-05-11"},
+    },
+    {
+        "content": (
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Designed the config approval APIs to be called by AI agents safely: an agent can propose "
+            "a change, but a human must approve it, self-approval is blocked, and typed errors tell "
+            "the caller exactly why a request failed."
+        ),
+        "source": "uber_2026_experience",
+        "source_type": "experience",
+        "metadata": {"company": "Uber", "role": "Software Engineer Intern", "start_date": "2026-05-11"},
+    },
+    {
+        "content": (
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Made approvals and review comments race-free with conditional SQL writes (JSON_SET and "
+            "JSON_ARRAY_APPEND guarded by a status check) instead of read-modify-write, and froze "
+            "immutable fields when a draft is edited."
+        ),
+        "source": "uber_2026_experience",
+        "source_type": "experience",
+        "metadata": {"company": "Uber", "role": "Software Engineer Intern", "start_date": "2026-05-11"},
+    },
+    {
+        "content": (
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Built a Claude Code skill that automates the change-testing routine: spin up a fresh "
+            "environment, then send requests to the APIs to verify the change. 5 teammates adopted it."
+        ),
+        "source": "uber_2026_experience",
+        "source_type": "experience",
+        "metadata": {"company": "Uber", "role": "Software Engineer Intern", "start_date": "2026-05-11"},
+    },
+    {
+        "content": (
+            "At Uber (Software Engineer Intern, Customer Obsession org, Sunnyvale, Summer 2026): "
+            "Designed the 7-table MySQL schema and shipped 60+ diffs, stacked repository, mapper, "
+            "controller, handler for easier review, with unit tests at every layer (sqlmock, "
+            "generated mocks)."
         ),
         "source": "uber_2026_experience",
         "source_type": "experience",
@@ -78,8 +135,38 @@ CHUNKS = [
     # -----------------------------------------------------------------------
     {
         "content": (
-            "Teaching Assistant at the University of Wisconsin-Madison (started Sep 2026, current) "
-            "for the course Data Management for Data Science."
+            "Teaching Assistant at the University of Wisconsin-Madison (Sep 2026 - present, current role) "
+            "for CS 574, Data Management for Data Science (150+ students)."
+        ),
+        "source": "uw_ta_experience",
+        "source_type": "experience",
+        "metadata": {"company": "University of Wisconsin-Madison", "role": "Teaching Assistant", "start_date": "2026-09-02"},
+    },
+    {
+        "content": (
+            "As a UW-Madison Teaching Assistant for CS 574 (Data Management for Data Science, Sep 2026 - present): "
+            "Holds office hours, answers questions on Piazza, grades assignments and proctors exams for "
+            "150+ students across SQL, MongoDB, Elasticsearch and ETL design."
+        ),
+        "source": "uw_ta_experience",
+        "source_type": "experience",
+        "metadata": {"company": "University of Wisconsin-Madison", "role": "Teaching Assistant", "start_date": "2026-09-02"},
+    },
+    {
+        "content": (
+            "As a UW-Madison Teaching Assistant for CS 574 (Data Management for Data Science, Sep 2026 - present): "
+            "Designed and shipped an Elasticsearch course project that seeds each student's dataset from "
+            "their user ID, so every student gets unique data and answers."
+        ),
+        "source": "uw_ta_experience",
+        "source_type": "experience",
+        "metadata": {"company": "University of Wisconsin-Madison", "role": "Teaching Assistant", "start_date": "2026-09-02"},
+    },
+    {
+        "content": (
+            "As a UW-Madison Teaching Assistant for CS 574 (Data Management for Data Science, Sep 2026 - present): "
+            "Added per-request logging to the Elasticsearch course project, used to debug student issues "
+            "and detect cheating."
         ),
         "source": "uw_ta_experience",
         "source_type": "experience",
@@ -87,14 +174,14 @@ CHUNKS = [
     },
 
     # -----------------------------------------------------------------------
-    # EXPERIENCE: Uber — Jul 2024–Jun 2025 (first internship)
+    # EXPERIENCE: Uber, Jul 2024 - Jun 2025, Uber AI Solutions (first internship)
     # -----------------------------------------------------------------------
     {
         "content": (
-            "Developed an upcoming knowledge work marketplace for 5+ countries covering data annotation "
-            "and ML model training workflows at Uber, Hyderabad (Jul 2024 – Jun 2025). "
-            "A knowledge work marketplace is a platform that connects task requesters with skilled workers "
-            "for structured cognitive tasks like annotating training data for AI models."
+            "At Uber (Software Engineer Intern, Uber AI Solutions, Hyderabad, India, Jul 2024 - Jun 2025): "
+            "Worked on the development team for Uber AI Solutions' knowledge-work marketplace, which "
+            "connects experts to data annotation and AI training tasks. Built to diversify Uber's revenue, "
+            "it launched in 30 countries in June 2025."
         ),
         "source": "uber_experience",
         "source_type": "experience",
@@ -102,10 +189,10 @@ CHUNKS = [
     },
     {
         "content": (
-            "Implemented a rate-card system in Java SpringBoot (a Java framework for building REST APIs and "
-            "microservices) using MVC (Model-View-Controller) architecture; developed gRPC "
-            "(Google Remote Procedure Call — a high-performance binary protocol for inter-service "
-            "communication) APIs for cross-service integration at Uber, Hyderabad (Jul 2024 – Jun 2025)."
+            "At Uber (Software Engineer Intern, Uber AI Solutions, Hyderabad, Jul 2024 - Jun 2025): "
+            "Implemented a rate-card system in Java Spring Boot (MVC) and built gRPC APIs to integrate it "
+            "with other marketplace services. Spring Boot is a Java framework for microservices and REST "
+            "APIs; gRPC is a high-performance RPC protocol for service-to-service calls."
         ),
         "source": "uber_experience",
         "source_type": "experience",
@@ -113,10 +200,10 @@ CHUNKS = [
     },
     {
         "content": (
-            "Created a Kafka-based notification engine with optimized cadence scheduling — improved "
-            "customer retention funnel 3X at Uber, Hyderabad (Jul 2024 – Jun 2025). "
-            "Kafka is a distributed event streaming and pub-sub (publish-subscribe) messaging platform "
-            "used for high-throughput, low-latency data pipelines between services."
+            "At Uber (Software Engineer Intern, Uber AI Solutions, Hyderabad, Jul 2024 - Jun 2025): "
+            "Built a Kafka-based notification engine with rule-based cadence scheduling, improving the "
+            "customer retention funnel by 3x. Kafka is a distributed event streaming and pub-sub "
+            "(publish-subscribe) messaging platform."
         ),
         "source": "uber_experience",
         "source_type": "experience",
@@ -124,9 +211,9 @@ CHUNKS = [
     },
     {
         "content": (
-            "Built a debug tool with 7 automated checks for Uber AI Solutions — reduced developer "
-            "dependency on recurring issues by 80% at Uber, Hyderabad (Jul 2024 – Jun 2025). "
-            "The tool automated diagnosis of common failure modes, replacing manual investigation by engineers."
+            "At Uber (Software Engineer Intern, Uber AI Solutions, Hyderabad, Jul 2024 - Jun 2025): "
+            "Built a debug tool with 7 automated checks for recurring issues, reducing developer "
+            "dependency on those issues by 80%."
         ),
         "source": "uber_experience",
         "source_type": "experience",
@@ -436,6 +523,78 @@ CHUNKS = [
     },
 
     # -----------------------------------------------------------------------
+    # PROJECTS: COLAs, Cost Optimization Layer for Agentic Systems (CS 839, Fall 2026)
+    # -----------------------------------------------------------------------
+    {
+        "content": (
+            "COLAs: Cost Optimization Layer for Agentic Systems, a CS 839 (AI Agents for Science) course "
+            "project at UW-Madison, team of 3, currently being built. A cost layer between an LLM agent and "
+            "its tools that lets each tool call run or sends it back with cost feedback. "
+            "Tech: Python, vLLM, Qwen3.5-4B, BM25."
+        ),
+        "source": "colas_project",
+        "source_type": "project",
+        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+    },
+    {
+        "content": (
+            "COLAs project (LLM agent token cost, CS 839): Tested an LLM judge on every SQL call and an "
+            "estimate_cost tool on BIRD-SQL (Qwen3.5-4B on vLLM); both raised token use and cut accuracy, "
+            "so the team measured the ceiling first."
+        ),
+        "source": "colas_project",
+        "source_type": "project",
+        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+    },
+    {
+        "content": (
+            "COLAs project (LLM agent token cost, CS 839): Built a gold-path optimizer on MuSiQue: a ReAct "
+            "agent used 12.9x its tokens, and 85-94% of ReAct's tokens went to over-exploration (wrong or "
+            "repeated searches, not stopping). Next: memory to cut repeated searches and planning to cut "
+            "wrong ones."
+        ),
+        "source": "colas_project",
+        "source_type": "project",
+        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+    },
+
+    # -----------------------------------------------------------------------
+    # PROJECTS: Answer or Retake, photo answerability for blind users (CS 771, Fall 2026)
+    # -----------------------------------------------------------------------
+    {
+        "content": (
+            "Answer or Retake: Photo Answerability for Blind Users, a CS 771 (Learning-Based Methods for "
+            "Computer Vision) course project at UW-Madison, team of 4. Many photos taken by blind users "
+            "can't answer the question asked. The system either answers or says why the photo failed and "
+            "how to retake it. Tech: Python, PyTorch, CLIP, MLX, QLoRA, Qwen2.5-VL, SmolVLM."
+        ),
+        "source": "answer_or_retake_project",
+        "source_type": "project",
+        "metadata": {"project": "Answer or Retake: Photo Answerability for Blind Users", "category": "coursework"},
+    },
+    {
+        "content": (
+            "Answer or Retake project (computer vision, VizWiz, CS 771): Trained a detector on frozen CLIP "
+            "image + question embeddings that flags unanswerable VizWiz questions at 0.80 AP, vs. 0.53-0.70 "
+            "from the VLMs' own scores. Turned the detected flaw (blur, framing, lighting) into a retake "
+            "instruction that matches the crowd's label 69% of the time (39% by chance)."
+        ),
+        "source": "answer_or_retake_project",
+        "source_type": "project",
+        "metadata": {"project": "Answer or Retake: Photo Answerability for Blind Users", "category": "coursework"},
+    },
+    {
+        "content": (
+            "Answer or Retake project (computer vision, CS 771): Ran 3 small VLMs and QLoRA on an 8 GB M1 "
+            "laptop; found and fixed a causal-mask bug in mlx_vlm's trainer that let the model read the "
+            "answer it was predicting."
+        ),
+        "source": "answer_or_retake_project",
+        "source_type": "project",
+        "metadata": {"project": "Answer or Retake: Photo Answerability for Blind Users", "category": "coursework"},
+    },
+
+    # -----------------------------------------------------------------------
     # PROJECTS: Compiler Frontend — Lexer and Parser (CS F363)
     # -----------------------------------------------------------------------
     {
@@ -641,7 +800,8 @@ CHUNKS = [
             "CUDA (intermediate — GPU kernels), "
             "SQL (intermediate, 3 years — database design and querying), "
             "HTML (intermediate), JavaScript (intermediate), "
-            "LaTeX (intermediate, 3 years — used for academic research reports and coursework documentation)."
+            "LaTeX (intermediate, 3 years — used for academic research reports and coursework documentation), "
+            "TypeScript (used to build this portfolio website)."
         ),
         "source": "language_skills",
         "source_type": "skill",
@@ -656,7 +816,8 @@ CHUNKS = [
             "Scikit-learn (advanced — classical ML), OpenCV (advanced — computer vision), "
             "GraphSAGE (advanced — graph neural networks), Node2Vec (advanced — graph embeddings), "
             "JavaFX (intermediate — Java GUI framework, used for FlashCard desktop application), "
-            "Pandas (expert — data manipulation), NumPy (expert — numerical computing)."
+            "Pandas (expert — data manipulation), NumPy (expert — numerical computing), "
+            "React and Next.js (used to build this portfolio website)."
         ),
         "source": "framework_skills",
         "source_type": "skill",
@@ -672,7 +833,11 @@ CHUNKS = [
             "microservices and monorepo architecture (advanced — service and repo design), "
             "Mockito (intermediate — Java unit testing and mocking), "
             "Streamlit (intermediate — data app deployment), "
-            "MySQL (intermediate — relational database, used for e-commerce project), "
+            "MySQL (relational database, used at Uber for the config approval platform and in the e-commerce project), "
+            "PostgreSQL and pgvector (Postgres vector search extension; used for this portfolio's RAG chatbot), "
+            "MongoDB and Elasticsearch (taught as a TA for CS 574; designed an Elasticsearch course project), "
+            "vLLM (LLM serving engine; used to run Qwen3.5-4B in the COLAs project), "
+            "MLX (Apple-silicon ML framework; used for QLoRA fine-tuning in the Answer or Retake project), "
             "OpenMP (intermediate — CPU parallel programming with shared-memory thread parallelism), "
             "CMake (intermediate — C++ build system, used in HPC project), "
             "Agile (intermediate — software development methodology), JIRA (intermediate — project tracking)."
@@ -693,16 +858,30 @@ CHUNKS = [
         "source_type": "skill",
         "metadata": {"category": "framework"},
     },
+    {
+        "content": (
+            "Concepts: RAG (retrieval-augmented generation; built this portfolio's hybrid-retrieval chatbot), "
+            "Distributed Systems (Go and Java microservices, gRPC, Kafka and transactional workflows at Uber), "
+            "LoRA/QLoRA (parameter-efficient fine-tuning; ran QLoRA on small VLMs in the Answer or Retake project), "
+            "Agentic Development, Microservices, Monorepo."
+        ),
+        "source": "concept_skills",
+        "source_type": "skill",
+        "metadata": {"category": "concept"},
+    },
 
     # -----------------------------------------------------------------------
     # PERSONAL BIO
     # -----------------------------------------------------------------------
     {
         "content": (
-            "Avyakt Garg — MS CS student at University of Wisconsin-Madison (GPA 4.0), two-time Uber "
-            "software engineering intern (AI Solutions in 2024-25, Customer Obsession in Summer 2026), "
-            "and currently a UW-Madison teaching assistant for Data Management for Data Science. "
-            "Background spans distributed systems engineering (Go, Kafka, gRPC, SpringBoot at Uber), "
+            "Avyakt Garg is an MS CS student at University of Wisconsin-Madison (GPA 4.0) and a two-time "
+            "Uber software engineering intern (Uber AI Solutions in 2024-25, Customer Obsession in Summer 2026). "
+            "In Summer 2026 he built the config approval platform that 19 Uber services now use to change "
+            "config without a deploy. Before that, he worked on the marketplace behind Uber AI Solutions, "
+            "which launched in 30 countries. At school he studies why LLM agents waste so many tokens, and "
+            "he is a TA for CS 574, a data management course with 150+ students. "
+            "Background spans distributed systems engineering (Go, MySQL, Kafka, gRPC, Spring Boot at Uber), "
             "GPU / HPC programming (CUDA vector search), and machine learning research (graph neural "
             "networks, medical imaging, IoT), plus full-stack AI infrastructure (RAG pipelines). "
             "Originally from New Delhi, India; BITS Pilani dual-degree graduate (CS + Biological Sciences, "
@@ -712,6 +891,18 @@ CHUNKS = [
         "source": "personal_bio",
         "source_type": "personal",
         "metadata": {"name": "Avyakt Garg", "location": "Madison, Wisconsin"},
+    },
+    {
+        "content": (
+            "About Avyakt, beyond the resume: a CS + biology dual degree meant his first code ran in "
+            "research labs, on cattle sensor data, MRI scans and microscope images. He still likes "
+            "problems where the data is messy. On weekends he is out searching for frames: he shoots "
+            "photography on a Fuji X-T4 and a Pentax K1000. Right now he is building an LLM-agent cost "
+            "layer (COLAs) and a VLM photo-quality detector (Answer or Retake)."
+        ),
+        "source": "personal_about",
+        "source_type": "personal",
+        "metadata": {"name": "Avyakt Garg"},
     },
 ]
 
