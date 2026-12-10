@@ -35,7 +35,7 @@ INSERT INTO personal_info (key, value) VALUES
     ('now_location', 'Madison, WI'),
     ('now_reading',  'Designing Data-Intensive Apps'),
     ('now_building', 'an LLM-agent cost layer & a VLM photo-quality detector'),
-    ('now_shooting', 'Fuji X-T4 · Pentax K1000'),
+    ('now_shooting', 'Canon R6 · 45mm f/1.2'),
     -- portrait_caption: shown over the hero portrait. Site adds the [ brackets ].
     ('portrait_caption', 'portrait — 35mm, Madison ''26')
 ON CONFLICT (key) DO UPDATE

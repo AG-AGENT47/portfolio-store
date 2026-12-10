@@ -523,50 +523,61 @@ CHUNKS = [
     },
 
     # -----------------------------------------------------------------------
-    # PROJECTS: COLAs, Cost Optimization Layer for Agentic Systems (CS 839, Fall 2026)
+    # PROJECTS: RBTR, Repetition-Based Tool Removal (CS 839, Fall 2026; formerly COLAs)
     # -----------------------------------------------------------------------
     {
         "content": (
-            "COLAs: Cost Optimization Layer for Agentic Systems, a CS 839 (AI Agents for Science) course "
-            "project at UW-Madison, team of 3, currently being built. A cost layer between an LLM agent and "
-            "its tools that lets each tool call run or sends it back with cost feedback. "
-            "Tech: Python, vLLM, Qwen3.5-4B, BM25."
+            "RBTR (Repetition-Based Tool Removal for LLM Agents), a CS 839 (AI Agents for Science) course "
+            "project at UW-Madison, Fall 2026, with Avil Aneja and Harshit Agarwal (team of 3). It grew out of an "
+            "earlier idea called COLAs (a cost optimization layer for agentic systems). Paper: 'When to Stop "
+            "Exploring: Repetition-Based Tool Removal for LLM Agents'. LLM agents keep calling tools after they "
+            "already have the answer; RBTR is a training-free, model-agnostic rule that removes a tool once it "
+            "stops returning anything new. Tech: Python, vLLM, Qwen3.5-4B, Qwen3.5-27B, Gemma 4 26B, BM25. "
+            "Code: https://github.com/avilaneja10/RBTR. Full report (PDF): "
+            "https://drive.google.com/file/d/1XeZDTfacBaG5t2WhrOGg6qmXz3WX1BDo/view?usp=sharing"
         ),
-        "source": "colas_project",
+        "source": "rbtr_project",
         "source_type": "project",
-        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+        "metadata": {"project": "RBTR: Repetition-Based Tool Removal for LLM Agents", "category": "coursework"},
     },
     {
         "content": (
-            "COLAs project (LLM agent token cost, CS 839): Tested an LLM judge on every SQL call and an "
-            "estimate_cost tool on BIRD-SQL (Qwen3.5-4B on vLLM); both raised token use and cut accuracy, "
-            "so the team measured the ceiling first."
+            "RBTR project (LLM agent over-exploration, CS 839): built a LowerBound agent on MuSiQue multi-hop QA "
+            "whose search always returns the paragraph needed for the next hop, giving the minimum tokens an agent "
+            "needs. A standard ReAct agent used 3.5 to 10.8 times those tokens. Most of the extra came from "
+            "questions where the agent had all the evidence and still did not stop (20.4x on those vs 3.1x on the "
+            "rest), so it is a stopping problem more than a retrieval problem. Labelling every ReAct step: 35.5% of "
+            "tokens went to duplicate queries, 23.3% to searches after all evidence was found, only 3.6% to "
+            "queries that found a new hop."
         ),
-        "source": "colas_project",
+        "source": "rbtr_project",
         "source_type": "project",
-        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+        "metadata": {"project": "RBTR: Repetition-Based Tool Removal for LLM Agents", "category": "coursework"},
     },
     {
         "content": (
-            "COLAs project (LLM agent token cost, CS 839): Built a gold-path optimizer on MuSiQue: a ReAct "
-            "agent used 12.9x its tokens, and 85-94% of ReAct's tokens went to over-exploration (wrong or "
-            "repeated searches, not stopping). Next: memory to cut repeated searches and planning to cut "
-            "wrong ones."
+            "RBTR project results (CS 839): RBTR counts tool calls whose results were all seen before and removes "
+            "the tool after N repeats (N=1 was best). On MuSiQue it cut ReAct's tokens by 85% (Qwen3.5-4B), 56% "
+            "(Qwen3.5-27B) and 85% (Gemma 4), i.e. 2.3 to 6.6 times fewer tokens, with accuracy within about 2 "
+            "points of ReAct. On BIRD text-to-SQL (tools get_schema and execute_sql) it saved 14 to 34% of tokens "
+            "(1.2 to 1.5 times fewer) with accuracy within 0.5 points. It removed 99% of duplicate queries and most "
+            "of the wrong searches that follow them."
         ),
-        "source": "colas_project",
+        "source": "rbtr_project",
         "source_type": "project",
-        "metadata": {"project": "COLAs: Cost Optimization Layer for Agentic Systems", "category": "coursework"},
+        "metadata": {"project": "RBTR: Repetition-Based Tool Removal for LLM Agents", "category": "coursework"},
     },
 
     # -----------------------------------------------------------------------
-    # PROJECTS: Answer or Retake, photo answerability for blind users (CS 771, Fall 2026)
+    # PROJECTS: Answer or Retake, photo answerability for blind users (BMI/CS 771, Fall 2026)
     # -----------------------------------------------------------------------
     {
         "content": (
-            "Answer or Retake: Photo Answerability for Blind Users, a CS 771 (Learning-Based Methods for "
-            "Computer Vision) course project at UW-Madison, team of 4. Many photos taken by blind users "
-            "can't answer the question asked. The system either answers or says why the photo failed and "
-            "how to retake it. Tech: Python, PyTorch, CLIP, MLX, QLoRA, Qwen2.5-VL, SmolVLM."
+            "Answer or Retake: Photo Answerability for Blind Users, a BMI/CS 771 (Learning-Based Methods for "
+            "Computer Vision) final project at UW-Madison, Fall 2026, with Hemant Chandak and Maithil Mehta (team "
+            "of 3). 32% of VizWiz questions from blind users are unanswerable from the photo, yet AI models usually "
+            "answer anyway. The system either answers or says why the photo failed (blur, framing, lighting) and how "
+            "to retake it. Tech: Python, PyTorch, CLIP ViT-B/16, Qwen2.5-VL, Qwen3-VL, SmolVLM, LoRA/QLoRA, MLX."
         ),
         "source": "answer_or_retake_project",
         "source_type": "project",
@@ -574,10 +585,12 @@ CHUNKS = [
     },
     {
         "content": (
-            "Answer or Retake project (computer vision, VizWiz, CS 771): Trained a detector on frozen CLIP "
-            "image + question embeddings that flags unanswerable VizWiz questions at 0.80 AP, vs. 0.53-0.70 "
-            "from the VLMs' own scores. Turned the detected flaw (blur, framing, lighting) into a retake "
-            "instruction that matches the crowd's label 69% of the time (39% by chance)."
+            "Answer or Retake project (computer vision, VizWiz, CS 771): trained a small MLP detector on frozen CLIP "
+            "photo + question embeddings that ranks unanswerable questions at 0.805 AP (photo alone 0.69, question "
+            "alone 0.55, random 0.32). Combining the detector with each VLM's own 'unanswerable' score beat both at "
+            "every model size from Qwen2.5-VL-3B to Qwen3-VL-8B (0.834 to 0.871 AP) and gave the fewest wrong "
+            "refusals (17-19%) when all methods refuse the same 40% of questions. The retake advice names a flaw "
+            "most human annotators marked 69% of the time (39% by chance)."
         ),
         "source": "answer_or_retake_project",
         "source_type": "project",
@@ -585,9 +598,12 @@ CHUNKS = [
     },
     {
         "content": (
-            "Answer or Retake project (computer vision, CS 771): Ran 3 small VLMs and QLoRA on an 8 GB M1 "
-            "laptop; found and fixed a causal-mask bug in mlx_vlm's trainer that let the model read the "
-            "answer it was predicting."
+            "Answer or Retake project findings (CS 771): with a plain prompt, small VLMs refuse almost nothing (0.1 "
+            "to 5.5% vs 32% truly unanswerable); told they may refuse, Qwen2.5-VL-3B over-refuses (50%, 72% at 4-bit) "
+            "while Qwen3-VL is better calibrated. Ran 7 VLM settings from 0.5B to 8B parameters on an 8 GB M1 laptop "
+            "(4-bit, MLX) and one NVIDIA L4 GPU. LoRA fine-tuning Qwen3-VL-4B on 8,000 VizWiz questions raised "
+            "accuracy on answered questions to 69.8% but it still refused 27% of answerable ones. Also found and "
+            "fixed a causal-mask bug in mlx_vlm's trainer that let the model read the answer it was predicting."
         ),
         "source": "answer_or_retake_project",
         "source_type": "project",
@@ -836,7 +852,7 @@ CHUNKS = [
             "MySQL (relational database, used at Uber for the config approval platform and in the e-commerce project), "
             "PostgreSQL and pgvector (Postgres vector search extension; used for this portfolio's RAG chatbot), "
             "MongoDB and Elasticsearch (taught as a TA for CS 574; designed an Elasticsearch course project), "
-            "vLLM (LLM serving engine; used to run Qwen3.5-4B in the COLAs project), "
+            "vLLM (LLM serving engine; used to serve Qwen3.5 and Gemma 4 in the RBTR project), "
             "MLX (Apple-silicon ML framework; used for QLoRA fine-tuning in the Answer or Retake project), "
             "OpenMP (intermediate — CPU parallel programming with shared-memory thread parallelism), "
             "CMake (intermediate — C++ build system, used in HPC project), "
@@ -862,7 +878,7 @@ CHUNKS = [
         "content": (
             "Concepts: RAG (retrieval-augmented generation; built this portfolio's hybrid-retrieval chatbot), "
             "Distributed Systems (Go and Java microservices, gRPC, Kafka and transactional workflows at Uber), "
-            "LoRA/QLoRA (parameter-efficient fine-tuning; ran QLoRA on small VLMs in the Answer or Retake project), "
+            "LoRA/QLoRA (parameter-efficient fine-tuning; fine-tuned small VLMs in the Answer or Retake project), "
             "Agentic Development, Microservices, Monorepo."
         ),
         "source": "concept_skills",
@@ -897,8 +913,8 @@ CHUNKS = [
             "About Avyakt, beyond the resume: a CS + biology dual degree meant his first code ran in "
             "research labs, on cattle sensor data, MRI scans and microscope images. He still likes "
             "problems where the data is messy. On weekends he is out searching for frames: he shoots "
-            "photography on a Fuji X-T4 and a Pentax K1000. Right now he is building an LLM-agent cost "
-            "layer (COLAs) and a VLM photo-quality detector (Answer or Retake)."
+            "photography on a Canon R6 with a 45mm f/1.2. In Fall 2026 he finished RBTR, a "
+            "training-free way to stop LLM agents over-exploring, and Answer or Retake, a VLM photo-answerability detector for blind users."
         ),
         "source": "personal_about",
         "source_type": "personal",

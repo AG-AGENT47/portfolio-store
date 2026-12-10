@@ -178,34 +178,35 @@ INSERT INTO projects (title, category, description, bullets, tech_stack, github_
     12
 ),
 (
-    'COLAs: Cost Optimization Layer for Agentic Systems',
+    'RBTR: Repetition-Based Tool Removal for LLM Agents',
     'coursework',
-    'CS 839 (AI Agents for Science) course project, team of 3. A cost layer between an LLM agent and its tools that lets each tool call run or sends it back with cost feedback. Currently building.',
+    'CS 839 (AI Agents for Science) course project, team of 3. LLM agents keep calling tools after they already have the answer. RBTR is a training-free rule that removes a tool once it stops returning anything new.',
     '[
-        "Tested an LLM judge on every SQL call and an estimate_cost tool on BIRD-SQL (Qwen3.5-4B on vLLM); both raised token use and cut accuracy, so we measured the ceiling first",
-        "Built a gold-path optimizer on MuSiQue: a ReAct agent used 12.9x its tokens, and 85–94% of ReAct''s tokens went to over-exploration (wrong or repeated searches, not stopping)",
-        "Next: memory to cut repeated searches and planning to cut wrong ones"
+        "Built a LowerBound agent on MuSiQue that gets the right paragraph at every hop; a standard ReAct agent used 3.5–10.8x its tokens, mostly on questions where it had the evidence and didn''t stop",
+        "Labelled every ReAct step: 35.5% of its tokens went to duplicate queries and 23.3% to searches after all the evidence was found, vs. 3.6% to queries that found a new hop",
+        "RBTR uses 2.3–6.6x fewer tokens than ReAct on MuSiQue and 1.2–1.5x fewer on BIRD text-to-SQL, with accuracy close to ReAct on Qwen3.5-4B, Qwen3.5-27B and Gemma 4 26B"
     ]'::jsonb,
-    ARRAY['Python', 'vLLM', 'Qwen3.5-4B', 'BM25'],
-    NULL,
-    NULL,
-    NULL,
+    ARRAY['Python', 'vLLM', 'Qwen3.5', 'Gemma 4', 'BM25'],
+    'https://github.com/avilaneja10/RBTR',
+    'https://drive.google.com/file/d/1XeZDTfacBaG5t2WhrOGg6qmXz3WX1BDo/view?usp=sharing',
+    'Avil Aneja, Harshit Agarwal',
     TRUE,
     1
 ),
 (
     'Answer or Retake: Photo Answerability for Blind Users',
     'coursework',
-    'CS 771 (Learning-Based Methods for Computer Vision) course project, team of 4. Many photos taken by blind users can''t answer the question asked. The system either answers or says why the photo failed and how to retake it.',
+    'BMI/CS 771 (Learning-Based Methods for Computer Vision) course project, team of 3. Many photos taken by blind users can''t answer the question asked. The system either answers or says why the photo failed and how to retake it.',
     '[
-        "Trained a detector on frozen CLIP image + question embeddings that flags unanswerable VizWiz questions at 0.80 AP, vs. 0.53–0.70 from the VLMs'' own scores",
+        "Trained a small detector on frozen CLIP photo + question embeddings that ranks unanswerable VizWiz questions at 0.805 AP (photo alone 0.69, question alone 0.55, random 0.32)",
+        "Combining the detector with each VLM''s own unanswerable score beat both alone at every size from Qwen2.5-VL-3B to Qwen3-VL-8B (0.834–0.871 AP), with the fewest wrong refusals at a matched 40% refusal rate",
         "Turned the detected flaw (blur, framing, lighting) into a retake instruction that matches the crowd''s label 69% of the time (39% by chance)",
-        "Ran 3 small VLMs and QLoRA on an 8 GB M1 laptop; found and fixed a causal-mask bug in mlx_vlm''s trainer that let the model read the answer it was predicting"
+        "Ran 7 VLM settings (0.5B–8B) on an 8 GB M1 laptop and one L4 GPU; LoRA fine-tuning Qwen3-VL-4B lifted accuracy on answered questions to 69.8% but it still refused 27% of answerable ones"
     ]'::jsonb,
-    ARRAY['Python', 'PyTorch', 'CLIP', 'MLX', 'QLoRA', 'Qwen2.5-VL', 'SmolVLM'],
+    ARRAY['Python', 'PyTorch', 'CLIP', 'Qwen3-VL', 'LoRA', 'MLX', 'SmolVLM'],
     NULL,
     NULL,
-    NULL,
+    'Hemant Chandak, Maithil Mehta',
     TRUE,
     2
 )
